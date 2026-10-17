@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="650" viewBox="0 0 1400 650" role="img" aria-labelledby="title desc">
+  <title id="title">OpenPiano input, playback, and recording flow</title>
+  <desc id="desc">Computer keyboard, mouse, and MIDI controller input become managed note events. The events drive SoundFont audio, visual feedback, and MIDI or WAV recording.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080d17"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="mainFlow" x1="738" y1="0" x2="1150" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="0.55" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="recordFlow" x1="738" y1="0" x2="1150" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="0.58" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <filter id="flowGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .title { font: 800 34px "Segoe UI", Arial, sans-serif; fill: #f8fafc; }
+      .subtitle { font: 400 17px "Segoe UI", Arial, sans-serif; fill: #9fb0c7; }
+      .box { fill: #111c2e; stroke: #2d405d; stroke-width: 2; }
+      .input { fill: #101a2b; stroke: #41536d; stroke-width: 2; }
+      .boxTitle { font: 700 19px "Segoe UI", Arial, sans-serif; fill: #f1f5f9; }
+      .boxText { font: 400 14px "Segoe UI", Arial, sans-serif; fill: #a9b8ca; }
+      .small { font: 600 13px "Segoe UI", Arial, sans-serif; fill: #c7d2e2; }
+      .label { font: 700 13px "Segoe UI", Arial, sans-serif; fill: #fb7185; letter-spacing: 1.2px; }
+      .flowTrack { fill: none; stroke: #182941; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+      .flow { fill: none; stroke: #b8eaf7; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; filter: url(#flowGlow); }
+      .mainFlow { fill: none; stroke: url(#mainFlow); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: url(#flowGlow); }
+      .recordFlow { fill: none; stroke: url(#recordFlow); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: url(#flowGlow); }
+    </style>
+  </defs>
+
+  <rect width="1400" height="650" rx="24" fill="url(#background)"/>
+  <text class="title" x="48" y="58">How OpenPiano turns input into sound and a saved take</text>
+  <text class="subtitle" x="48" y="89">Every input method joins one local note lifecycle before playback, visualization, and recording.</text>
+
+  <text class="label" x="48" y="142">INPUT</text>
+  <text class="label" x="438" y="254">SHARED EVENT LAYER</text>
+  <text class="label" x="824" y="142">LIVE OUTPUT</text>
+  <text class="label" x="824" y="448">RECORDING</text>
+
+  <!-- Rounded connector tracks are drawn first so every endpoint sits cleanly beneath a card edge. -->
+  <path class="flowTrack" d="M303 214 H370 Q382 214 382 226 V298 Q382 310 394 310 H438"/>
+  <path class="flow" d="M303 214 H370 Q382 214 382 226 V298 Q382 310 394 310 H438"/>
+  <path class="flowTrack" d="M303 336 H438"/>
+  <path class="flow" d="M303 336 H438"/>
+  <path class="flowTrack" d="M303 458 H370 Q382 458 382 446 V374 Q382 362 394 362 H438"/>
+  <path class="flow" d="M303 458 H370 Q382 458 382 446 V374 Q382 362 394 362 H438"/>
+
+  <path class="flowTrack" d="M738 306 H770 Q782 306 782 294 V226 Q782 214 794 214 H824"/>
+  <path class="mainFlow" d="M738 306 H770 Q782 306 782 294 V226 Q782 214 794 214 H824"/>
+  <path class="flowTrack" d="M738 336 H824"/>
+  <path class="mainFlow" d="M738 336 H824"/>
+  <path class="flowTrack" d="M1084 336 H1150"/>
+  <path class="mainFlow" d="M1084 336 H1150"/>
+
+  <path class="flowTrack" d="M738 380 H770 Q782 380 782 392 V516 Q782 528 794 528 H824"/>
+  <path class="recordFlow" d="M738 380 H770 Q782 380 782 392 V516 Q782 528 794 528 H824"/>
+  <path class="flowTrack" d="M1084 508 H1120 Q1132 508 1132 496 V486 H1150"/>
+  <path class="recordFlow" d="M1084 508 H1120 Q1132 508 1132 496 V486 H1150"/>
+  <path class="flowTrack" d="M1084 548 H1120 Q1132 548 1132 560 V580 H1150"/>
+  <path class="recordFlow" d="M1084 548 H1120 Q1132 548 1132 560 V580 H1150"/>
+
+  <rect class="input" x="48" y="162" width="255" height="104" rx="15"/>
+  <text class="boxTitle" x="70" y="197">Computer keyboard</text>
+  <text class="boxText" x="70" y="225">Key mapping · transpose</text>
+  <text class="boxText" x="70" y="247">Configured velocity</text>
+
+  <rect class="input" x="48" y="284" width="255" height="104" rx="15"/>
+  <text class="boxTitle" x="70" y="319">Mouse</text>
+  <text class="boxText" x="70" y="347">Displayed key pitch</text>
+  <text class="boxText" x="70" y="369">Configured velocity</text>
+
+  <rect class="input" x="48" y="406" width="255" height="104" rx="15"/>
+  <text class="boxTitle" x="70" y="441">MIDI controller</text>
+  <text class="boxText" x="70" y="469">Incoming note · transpose</text>
+  <text class="boxText" x="70" y="491">Device velocity</text>
+
+  <rect class="box" x="438" y="274" width="300" height="144" rx="18"/>
+  <text class="boxTitle" x="466" y="314">Note lifecycle</text>
+  <text class="boxText" x="466" y="345">Active sources and note releases</text>
+  <text class="boxText" x="466" y="370">Sustain · held keys · polyphony</text>
+  <text class="boxText" x="466" y="395">Normalized events for one take</text>
+
+  <rect class="box" x="824" y="162" width="260" height="104" rx="15"/>
+  <text class="boxTitle" x="846" y="197">Visual keyboard</text>
+  <text class="boxText" x="846" y="225">Pressed keys · labels</text>
+  <text class="boxText" x="846" y="247">Stats · optional effects</text>
+
+  <rect class="box" x="824" y="284" width="260" height="104" rx="15"/>
+  <text class="boxTitle" x="846" y="319">FluidSynth</text>
+  <text class="boxText" x="846" y="347">Selected SoundFont</text>
+  <text class="boxText" x="846" y="369">Bank · preset · volume</text>
+
+  <rect class="box" x="1150" y="284" width="202" height="104" rx="15"/>
+  <text class="boxTitle" x="1172" y="319">Audio output</text>
+  <text class="boxText" x="1172" y="347">Local playback</text>
+  <text class="boxText" x="1172" y="369">Windows speakers</text>
+
+  <rect class="box" x="824" y="468" width="260" height="120" rx="15"/>
+  <text class="boxTitle" x="846" y="503">Recorded take</text>
+  <text class="boxText" x="846" y="531">Pitch · timing · velocity</text>
+  <text class="boxText" x="846" y="555">Completed note durations</text>
+
+  <rect class="box" x="1150" y="448" width="202" height="76" rx="14"/>
+  <text class="boxTitle" x="1172" y="480">MIDI</text>
+  <text class="boxText" x="1172" y="504">Editable note events</text>
+  <rect class="box" x="1150" y="542" width="202" height="76" rx="14"/>
+  <text class="boxTitle" x="1172" y="574">WAV</text>
+  <text class="boxText" x="1172" y="598">Rendered SoundFont audio</text>
+
+  <text class="small" x="48" y="605">All processing shown here occurs on the local computer.</text>
+</svg>
